@@ -25,7 +25,7 @@ public partial class FormLesson : Form
         comboBoxStudentGroup.ValueMember = "Id";
 
         comboBoxTeacher.DataSource = teacherRepository.ReadTeachers();
-        comboBoxTeacher.DisplayMember = "LastName";
+        comboBoxTeacher.DisplayMember = "Name";
         comboBoxTeacher.ValueMember = "Id";
 
         comboBoxDiscipline.DataSource = disciplineRepository.ReadDisciplines();

@@ -1,0 +1,112 @@
+using Creating_a_schedule_for_students.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Creating_a_schedule_for_students.Data
+{
+    public class DataContext : DbContext
+    {
+        public DbSet<Classroom> Classrooms => Set<Classroom>();
+        public DbSet<StudentGroup> StudentGroups => Set<StudentGroup>();
+        public DbSet<Teacher> Teachers => Set<Teacher>();
+        public DbSet<Discipline> Disciplines => Set<Discipline>();
+        public DbSet<Lesson> Lessons => Set<Lesson>();
+        public DbSet<CurriculumPlan> CurriculumPlans => Set<CurriculumPlan>();
+        public DbSet<CurriculumPlanDiscipline> CurriculumPlanDisciplines => Set<CurriculumPlanDiscipline>();
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseNpgsql(
+                "Host=localhost;Port=6767;Database=student_schedule;Username=postgres;Password=VAO8108MEM");
+                }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Classroom>(entity =>
+            {
+                entity.ToTable("Classrooms");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Number).HasColumnType("varchar(50)").IsRequired();
+                entity.HasMany(x => x.Lessons)
+                    .WithOne(x => x.Classroom)
+                    .HasForeignKey(x => x.ClassroomId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<StudentGroup>(entity =>
+            {
+                entity.ToTable("StudentGroups");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Name).HasColumnType("varchar(100)").IsRequired();
+                entity.HasMany(x => x.Lessons)
+                    .WithOne(x => x.StudentGroup)
+                    .HasForeignKey(x => x.StudentGroupId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(x => x.CurriculumPlans)
+                    .WithOne(x => x.StudentGroup)
+                    .HasForeignKey(x => x.StudentGroupId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Teacher>(entity =>
+            {
+                entity.ToTable("Teachers");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Name).HasColumnType("varchar(100)").IsRequired();
+                entity.HasMany(x => x.Lessons)
+                    .WithOne(x => x.Teacher)
+                    .HasForeignKey(x => x.TeacherId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Discipline>(entity =>
+            {
+                entity.ToTable("Disciplines");
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Name).HasColumnType("varchar(250)").IsRequired();
+                entity.HasMany(x => x.Lessons)
+                    .WithOne(x => x.Discipline)
+                    .HasForeignKey(x => x.DisciplineId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(x => x.CurriculumPlanDisciplines)
+                    .WithOne(x => x.Discipline)
+                    .HasForeignKey(x => x.DisciplineId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Lesson>(entity =>
+            {
+                entity.ToTable("Lessons");
+                entity.HasKey(x => x.Id);
+            });
+
+            modelBuilder.Entity<CurriculumPlan>(entity =>
+            {
+                entity.ToTable("CurriculumPlans");
+                entity.HasKey(x => x.Id);
+                entity.HasMany(x => x.CurriculumPlanDisciplines)
+                    .WithOne(x => x.CurriculumPlan)
+                    .HasForeignKey(x => x.CurriculumPlanId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<CurriculumPlanDiscipline>(entity =>
+            {
+                entity.ToTable("CurriculumPlanDisciplines");
+                entity.HasKey(x => x.Id);
+                entity.HasOne(x => x.CurriculumPlan)
+                    .WithMany(x => x.CurriculumPlanDisciplines)
+                    .HasForeignKey(x => x.CurriculumPlanId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(x => x.Discipline)
+                    .WithMany(x => x.CurriculumPlanDisciplines)
+                    .HasForeignKey(x => x.DisciplineId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+        }
+    }
+}

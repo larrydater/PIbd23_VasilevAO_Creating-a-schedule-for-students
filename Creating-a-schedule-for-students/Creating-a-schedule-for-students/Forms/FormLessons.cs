@@ -1,3 +1,4 @@
+
 using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
@@ -44,6 +45,20 @@ public partial class FormLessons : Form
         }
     }
 
-    private void LoadList() => dataGridViewData.DataSource =
-        _lessonRepository.ReadLessons();
+    private void LoadList()
+    {
+        var lessons = _lessonRepository.ReadLessons();
+
+        dataGridViewData.DataSource = lessons.Select(x => new
+        {
+            x.Id,
+            Classroom = x.Classroom?.Number,
+            StudentGroup = x.StudentGroup?.Name,
+            Teacher = x.Teacher?.Name,
+            Discipline = x.Discipline?.Name,
+            x.LessonType,
+            x.WeekDay,
+            x.PairNumber
+        }).ToList();
+    }
 }
