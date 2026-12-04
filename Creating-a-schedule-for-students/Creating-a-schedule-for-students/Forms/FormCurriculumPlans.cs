@@ -69,8 +69,17 @@ public partial class FormCurriculumPlans : Form
         }
     }
 
-    private void LoadList() => dataGridViewData.DataSource =
-        _curriculumPlanRepository.ReadCurriculumPlans();
+    private void LoadList()
+    {
+        var plans = _curriculumPlanRepository.ReadCurriculumPlans();
+        dataGridViewData.DataSource = plans.Select(x => new
+        {
+            x.Id,
+            Группа = x.StudentGroup?.Name ?? x.StudentGroupId.ToString(),
+            x.Semester,
+            Дисциплин = x.CurriculumPlanDisciplines.Count
+        }).ToList();
+    }
 
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {

@@ -1,5 +1,6 @@
 using Creating_a_schedule_for_students.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Creating_a_schedule_for_students.Data
 {
@@ -17,8 +18,16 @@ namespace Creating_a_schedule_for_students.Data
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseNpgsql(
-                "Host=localhost;Port=6767;Database=student_schedule;Username=postgres;Password=VAO8108MEM");
+                var configuration = new ConfigurationBuilder()
+                    .SetBasePath(AppContext.BaseDirectory)
+                    .AddJsonFile("appsettings.json", optional: false)
+                    .Build();
+
+                var connectionString = configuration.GetConnectionString("StudentSchedule");
+                if (string.IsNullOrWhiteSpace(connectionString) || connectionString.Contains("CHANGE_ME"))
+                    throw new InvalidOperationException("Укажи строку подключения к PostgreSQL в appsettings.json");
+
+                optionsBuilder.UseNpgsql(connectionString);
                 }
         }
 
