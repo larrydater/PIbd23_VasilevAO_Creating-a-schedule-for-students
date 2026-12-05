@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
@@ -25,7 +26,8 @@ public partial class FormCurriculumPlans : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: список учебных планов");
+            MessageBox.Show("Не удалось загрузить список учебных планов. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -39,7 +41,8 @@ public partial class FormCurriculumPlans : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при добавлении",
+            Log.Error(ex, "Ошибка при добавлении: список учебных планов");
+            MessageBox.Show("Не удалось добавить учебный план. Проверьте заполнение обязательных полей и отсутствие повторяющихся записей.", "Ошибка при добавлении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -64,7 +67,8 @@ public partial class FormCurriculumPlans : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при удалении",
+            Log.Error(ex, "Ошибка при удалении: список учебных планов");
+            MessageBox.Show("Не удалось удалить учебный план. Возможно, эта запись используется в других данных.", "Ошибка при удалении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

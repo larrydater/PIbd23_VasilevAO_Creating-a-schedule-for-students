@@ -1,3 +1,4 @@
+using Serilog;
 using Unity;
 
 namespace Creating_a_schedule_for_students.Forms;
@@ -21,7 +22,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -34,7 +36,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -47,7 +50,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -60,7 +64,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -73,7 +78,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -86,7 +92,8 @@ public partial class FormSchedule : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: расписание");
+            MessageBox.Show("Не удалось загрузить расписание. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

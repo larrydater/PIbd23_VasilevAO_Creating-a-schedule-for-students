@@ -1,4 +1,5 @@
-﻿using Creating_a_schedule_for_students.Repositories;
+using Serilog;
+using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
 namespace Creating_a_schedule_for_students.Forms;
@@ -25,7 +26,8 @@ public partial class FormClassrooms : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: список аудиторий");
+            MessageBox.Show("Не удалось загрузить список аудиторий. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -39,7 +41,8 @@ public partial class FormClassrooms : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при добавлении",
+            Log.Error(ex, "Ошибка при добавлении: список аудиторий");
+            MessageBox.Show("Не удалось добавить аудиторию. Проверьте заполнение обязательных полей и отсутствие повторяющихся записей.", "Ошибка при добавлении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -60,7 +63,8 @@ public partial class FormClassrooms : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при изменении",
+            Log.Error(ex, "Ошибка при изменении: список аудиторий");
+            MessageBox.Show("Не удалось изменить аудиторию. Проверьте введённые данные и повторите попытку.", "Ошибка при изменении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -85,7 +89,8 @@ public partial class FormClassrooms : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при удалении",
+            Log.Error(ex, "Ошибка при удалении: список аудиторий");
+            MessageBox.Show("Не удалось удалить аудиторию. Возможно, эта запись используется в других данных.", "Ошибка при удалении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
