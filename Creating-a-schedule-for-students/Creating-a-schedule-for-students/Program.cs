@@ -3,8 +3,10 @@ using Creating_a_schedule_for_students.Data;
 using Creating_a_schedule_for_students.Forms;
 using Creating_a_schedule_for_students.Repositories;
 using Creating_a_schedule_for_students.Repositories.Implementations;
+using Creating_a_schedule_for_students.Reporting.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using PdfSharp.Fonts;
 using Serilog;
 using Unity;
 using Unity.Lifetime;
@@ -16,6 +18,7 @@ namespace Creating_a_schedule_for_students
         [STAThread]
         static void Main()
         {
+            GlobalFontSettings.UseWindowsFontsUnderWindows = true;
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: false)
@@ -27,11 +30,8 @@ namespace Creating_a_schedule_for_students
 
             try
             {
-                using var loggerFactory = LoggerFactory.Create(builder =>
-                    builder.AddSerilog(Log.Logger));
-
+                using var loggerFactory = LoggerFactory.Create(builder =>builder.AddSerilog(Log.Logger));
                 using var container = CreateContainer(loggerFactory);
-
                 ApplicationConfiguration.Initialize();
                 Application.Run(container.Resolve<FormSchedule>());
             }
@@ -67,6 +67,12 @@ namespace Creating_a_schedule_for_students
             container.RegisterType<IDisciplineRepository, DisciplineRepository>(new TransientLifetimeManager());
             container.RegisterType<ILessonRepository, LessonRepository>(new TransientLifetimeManager());
             container.RegisterType<ICurriculumPlanRepository, CurriculumPlanRepository>(new TransientLifetimeManager());
+            container.RegisterInstance<ILogger<ReportWordForm>>(loggerFactory.CreateLogger<ReportWordForm>());
+            container.RegisterInstance<ILogger<ReportExcelForm>>(loggerFactory.CreateLogger<ReportExcelForm>());
+            container.RegisterInstance<ILogger<ReportPdfForm>>(loggerFactory.CreateLogger<ReportPdfForm>());
+            container.RegisterType<WordReportService>(new TransientLifetimeManager());
+            container.RegisterType<ExcelReportService>(new TransientLifetimeManager());
+            container.RegisterType<PdfReportService>(new TransientLifetimeManager());
             return container;
         }
     }

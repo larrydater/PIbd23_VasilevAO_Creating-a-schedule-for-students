@@ -21,12 +21,11 @@ namespace Creating_a_schedule_for_students.Data
                 var configuration = new ConfigurationBuilder()
                     .SetBasePath(AppContext.BaseDirectory)
                     .AddJsonFile("appsettings.json", optional: false)
+                    .AddJsonFile("appsettings.Local.json", optional: false)
                     .Build();
-
-                var connectionString = configuration.GetConnectionString("StudentSchedule");
-                if (string.IsNullOrWhiteSpace(connectionString) || connectionString.Contains("CHANGE_ME"))
-                    throw new InvalidOperationException("Укажи строку подключения к PostgreSQL в appsettings.json");
-
+                var connectionString = configuration.GetConnectionString("DefaultConnection");
+                if (string.IsNullOrWhiteSpace(connectionString))
+                    throw new InvalidOperationException("Не задана строка подключения ConnectionStrings:DefaultConnection в appsettings.json.");
                 optionsBuilder.UseNpgsql(connectionString);
                 }
         }
@@ -91,12 +90,14 @@ namespace Creating_a_schedule_for_students.Data
             {
                 entity.ToTable("Lessons");
                 entity.HasKey(x => x.Id);
+                entity.Property(x => x.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
             });
 
             modelBuilder.Entity<CurriculumPlan>(entity =>
             {
                 entity.ToTable("CurriculumPlans");
                 entity.HasKey(x => x.Id);
+                entity.Property(x => x.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
                 entity.HasMany(x => x.CurriculumPlanDisciplines)
                     .WithOne(x => x.CurriculumPlan)
                     .HasForeignKey(x => x.CurriculumPlanId)

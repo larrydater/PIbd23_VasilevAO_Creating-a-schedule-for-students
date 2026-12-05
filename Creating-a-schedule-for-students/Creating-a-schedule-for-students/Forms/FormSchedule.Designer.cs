@@ -27,6 +27,9 @@ partial class FormSchedule
         lessonsToolStripMenuItem = new ToolStripMenuItem();
         curriculumPlansToolStripMenuItem = new ToolStripMenuItem();
         reportsToolStripMenuItem = new ToolStripMenuItem();
+        wordReportToolStripMenuItem = new ToolStripMenuItem();
+        excelReportToolStripMenuItem = new ToolStripMenuItem();
+        pdfReportToolStripMenuItem = new ToolStripMenuItem();
         menuStrip.SuspendLayout();
         SuspendLayout();
         // menuStrip
@@ -69,6 +72,16 @@ partial class FormSchedule
         // reportsToolStripMenuItem
         reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
         reportsToolStripMenuItem.Text = "Отчеты";
+        reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { wordReportToolStripMenuItem, excelReportToolStripMenuItem, pdfReportToolStripMenuItem });
+        wordReportToolStripMenuItem.Name = "wordReportToolStripMenuItem";
+        wordReportToolStripMenuItem.Text = "Справочники в Word";
+        wordReportToolStripMenuItem.Click += WordReportToolStripMenuItem_Click;
+        excelReportToolStripMenuItem.Name = "excelReportToolStripMenuItem";
+        excelReportToolStripMenuItem.Text = "Операции в Excel";
+        excelReportToolStripMenuItem.Click += ExcelReportToolStripMenuItem_Click;
+        pdfReportToolStripMenuItem.Name = "pdfReportToolStripMenuItem";
+        pdfReportToolStripMenuItem.Text = "Диаграмма в PDF";
+        pdfReportToolStripMenuItem.Click += PdfReportToolStripMenuItem_Click;
         // FormSchedule
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
@@ -96,4 +109,7 @@ partial class FormSchedule
     private ToolStripMenuItem lessonsToolStripMenuItem;
     private ToolStripMenuItem curriculumPlansToolStripMenuItem;
     private ToolStripMenuItem reportsToolStripMenuItem;
+    private ToolStripMenuItem wordReportToolStripMenuItem;
+    private ToolStripMenuItem excelReportToolStripMenuItem;
+    private ToolStripMenuItem pdfReportToolStripMenuItem;
 }

@@ -33,9 +33,6 @@ public partial class FormCurriculumPlan : Form
                 throw new Exception("Имеются незаполненные поля");
             }
 
-            dataGridViewDisciplines.EndEdit();
-            dataGridViewDisciplines.CommitEdit(DataGridViewDataErrorContexts.Commit);
-
             var disciplines = CreateListCurriculumPlanDisciplinesFromDataGrid();
             if (disciplines.Count == 0)
             {
@@ -62,29 +59,19 @@ public partial class FormCurriculumPlan : Form
     private List<CurriculumPlanDiscipline> CreateListCurriculumPlanDisciplinesFromDataGrid()
     {
         var list = new List<CurriculumPlanDiscipline>();
-        var disciplineIds = new HashSet<int>();
         foreach (DataGridViewRow row in dataGridViewDisciplines.Rows)
         {
-            if (row.IsNewRow)
+            if (row.Cells["ColumnDiscipline"].Value == null ||
+                row.Cells["ColumnLecturesCount"].Value == null ||
+                row.Cells["ColumnLabsCount"].Value == null)
+            {
                 continue;
+            }
 
-            var disciplineValue = row.Cells["ColumnDiscipline"].Value;
-            var lecturesValue = row.Cells["ColumnLecturesCount"].Value;
-            var labsValue = row.Cells["ColumnLabsCount"].Value;
-
-            if (disciplineValue == null || lecturesValue == null || labsValue == null)
-                continue;
-
-            var disciplineId = Convert.ToInt32(disciplineValue);
-            var lecturesCount = Convert.ToInt32(lecturesValue);
-            var labsCount = Convert.ToInt32(labsValue);
-
-            if (lecturesCount < 0 || labsCount < 0)
-                throw new InvalidOperationException("Количество часов не может быть отрицательным");
-            if (!disciplineIds.Add(disciplineId))
-                throw new InvalidOperationException("Одна и та же дисциплина указана несколько раз");
-
-            list.Add(CurriculumPlanDiscipline.CreateElement(0, disciplineId, lecturesCount, labsCount));
+            list.Add(CurriculumPlanDiscipline.CreateElement(0,
+                Convert.ToInt32(row.Cells["ColumnDiscipline"].Value),
+                Convert.ToInt32(row.Cells["ColumnLecturesCount"].Value),
+                Convert.ToInt32(row.Cells["ColumnLabsCount"].Value)));
         }
 
         return list;

@@ -1,4 +1,4 @@
-﻿using Creating_a_schedule_for_students.Data;
+using Creating_a_schedule_for_students.Data;
 using Creating_a_schedule_for_students.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -19,17 +19,7 @@ namespace Creating_a_schedule_for_students.Repositories.Implementations
         public IEnumerable<Teacher> ReadTeachers()
         {
             _logger.LogInformation("Получение списка преподавателей");
-            var teachers = _context.Teachers
-                .AsNoTracking()
-                .ToList();
-            var lessons = _context.Lessons
-                .AsNoTracking()
-                .ToList();
-            foreach (var item in teachers)
-            {
-                foreach (var lesson in lessons.Where(x => x.TeacherId == item.Id))
-                    item.Lessons.Add(lesson);
-            }
+            var teachers = _context.Teachers.AsNoTracking().ToList();
             _logger.LogInformation("Получено преподавателей: {Count}", teachers.Count);
             return teachers;
         }

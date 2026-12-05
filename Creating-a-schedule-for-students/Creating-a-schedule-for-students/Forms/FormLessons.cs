@@ -55,13 +55,13 @@ public partial class FormLessons : Form
         dataGridViewData.DataSource = lessons.Select(x => new
         {
             x.Id,
-            Аудитория = x.Classroom?.Number,
-            Группа = x.StudentGroup?.Name,
-            Преподаватель = x.Teacher?.Name,
-            Дисциплина = x.Discipline?.Name,
-            ТипЗанятия = x.LessonType,
-            ДеньНедели = x.WeekDay,
-            НомерПары = x.PairNumber
+            Classroom = x.Classroom?.Number,
+            StudentGroup = x.StudentGroup?.Name,
+            Teacher = x.Teacher?.Name,
+            Discipline = x.Discipline?.Name,
+            x.LessonType,
+            x.WeekDay,
+            x.PairNumber
         }).ToList();
     }
 }
