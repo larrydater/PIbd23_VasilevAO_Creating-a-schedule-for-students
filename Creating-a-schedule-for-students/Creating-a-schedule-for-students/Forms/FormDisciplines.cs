@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
@@ -25,7 +26,8 @@ public partial class FormDisciplines : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: список дисциплин");
+            MessageBox.Show("Не удалось загрузить список дисциплин. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -39,7 +41,8 @@ public partial class FormDisciplines : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при добавлении",
+            Log.Error(ex, "Ошибка при добавлении: список дисциплин");
+            MessageBox.Show("Не удалось добавить дисциплину. Проверьте заполнение обязательных полей и отсутствие повторяющихся записей.", "Ошибка при добавлении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -60,7 +63,8 @@ public partial class FormDisciplines : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при изменении",
+            Log.Error(ex, "Ошибка при изменении: список дисциплин");
+            MessageBox.Show("Не удалось изменить дисциплину. Проверьте введённые данные и повторите попытку.", "Ошибка при изменении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -85,13 +89,27 @@ public partial class FormDisciplines : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при удалении",
+            Log.Error(ex, "Ошибка при удалении: список дисциплин");
+            MessageBox.Show("Не удалось удалить дисциплину. Возможно, эта запись используется в других данных.", "Ошибка при удалении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
-    private void LoadList() => dataGridViewData.DataSource =
-        _disciplineRepository.ReadDisciplines();
+    private void LoadList()
+    {
+        dataGridViewData.AutoGenerateColumns = true;
+        dataGridViewData.DataSource = _disciplineRepository.ReadDisciplines()
+            .Select(x => new
+            {
+                x.Id,
+                x.Name,
+                LessonsCount = x.Lessons?.Count ?? 0
+            })
+            .ToList();
+
+        if (dataGridViewData.Columns["LessonsCount"] != null)
+            dataGridViewData.Columns["LessonsCount"].HeaderText = "Количество занятий";
+    }
 
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
