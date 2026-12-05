@@ -1,3 +1,4 @@
+using Serilog;
 
 using Creating_a_schedule_for_students.Repositories;
 using Unity;
@@ -26,7 +27,8 @@ public partial class FormLessons : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: список занятий");
+            MessageBox.Show("Не удалось загрузить список занятий. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -40,7 +42,8 @@ public partial class FormLessons : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при добавлении",
+            Log.Error(ex, "Ошибка при добавлении: список занятий");
+            MessageBox.Show("Не удалось добавить занятие. Проверьте заполнение обязательных полей и отсутствие повторяющихся записей.", "Ошибка при добавлении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

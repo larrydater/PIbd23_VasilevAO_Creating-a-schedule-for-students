@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Entities;
 using Creating_a_schedule_for_students.Entities.Enums;
 using Creating_a_schedule_for_students.Repositories;
@@ -30,7 +31,8 @@ public partial class FormStudentGroup : Form
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка при получении данных",
+                Log.Error(ex, "Ошибка при получении данных: учебную группу");
+            MessageBox.Show("Не удалось загрузить учебную группу. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при получении данных",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -66,7 +68,8 @@ public partial class FormStudentGroup : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при сохранении",
+            Log.Error(ex, "Ошибка при сохранении: учебную группу");
+            MessageBox.Show("Не удалось сохранить учебную группу. Проверьте введённые данные и подключение к базе данных.", "Ошибка при сохранении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

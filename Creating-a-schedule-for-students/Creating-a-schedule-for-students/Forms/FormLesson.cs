@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Entities;
 using Creating_a_schedule_for_students.Entities.Enums;
 using Creating_a_schedule_for_students.Repositories;
@@ -63,7 +64,8 @@ public partial class FormLesson : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при сохранении",
+            Log.Error(ex, "Ошибка при сохранении: занятие");
+            MessageBox.Show("Не удалось сохранить занятие. Проверьте введённые данные и подключение к базе данных.", "Ошибка при сохранении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

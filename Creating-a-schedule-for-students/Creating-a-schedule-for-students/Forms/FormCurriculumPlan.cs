@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Entities;
 using Creating_a_schedule_for_students.Repositories;
 
@@ -47,7 +48,8 @@ public partial class FormCurriculumPlan : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при сохранении",
+            Log.Error(ex, "Ошибка при сохранении: учебный план");
+            MessageBox.Show("Не удалось сохранить учебный план. Проверьте введённые данные и подключение к базе данных.", "Ошибка при сохранении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

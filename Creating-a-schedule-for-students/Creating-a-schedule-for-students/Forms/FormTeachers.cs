@@ -25,7 +25,8 @@ public partial class FormTeachers : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при загрузке",
+            Log.Error(ex, "Ошибка при загрузке: список преподавателей");
+            MessageBox.Show("Не удалось загрузить список преподавателей. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при загрузке",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -39,7 +40,8 @@ public partial class FormTeachers : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при добавлении",
+            Log.Error(ex, "Ошибка при добавлении: список преподавателей");
+            MessageBox.Show("Не удалось добавить преподавателя. Проверьте заполнение обязательных полей и отсутствие повторяющихся записей.", "Ошибка при добавлении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -60,7 +62,8 @@ public partial class FormTeachers : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при изменении",
+            Log.Error(ex, "Ошибка при изменении: список преподавателей");
+            MessageBox.Show("Не удалось изменить преподавателя. Проверьте введённые данные и повторите попытку.", "Ошибка при изменении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
@@ -85,7 +88,8 @@ public partial class FormTeachers : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при удалении",
+            Log.Error(ex, "Ошибка при удалении: список преподавателей");
+            MessageBox.Show("Не удалось удалить преподавателя. Возможно, эта запись используется в других данных.", "Ошибка при удалении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
