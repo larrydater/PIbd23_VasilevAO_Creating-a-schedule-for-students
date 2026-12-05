@@ -13,6 +13,10 @@ public partial class FormSchedule : Form
             throw new ArgumentNullException(nameof(container));
     }
 
+    private void WordReportToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<ReportWordForm>().ShowDialog(this);
+    private void ExcelReportToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<ReportExcelForm>().ShowDialog(this);
+    private void PdfReportToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<ReportPdfForm>().ShowDialog(this);
+
     private void ClassroomsToolStripMenuItem_Click(object sender, EventArgs e)
     {
         try

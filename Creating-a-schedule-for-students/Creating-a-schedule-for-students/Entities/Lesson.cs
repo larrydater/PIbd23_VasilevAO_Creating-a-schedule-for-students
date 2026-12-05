@@ -32,6 +32,8 @@ namespace Creating_a_schedule_for_students.Entities
         [Required]
         public int PairNumber { get; private set; }
 
+        public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+
         public Classroom? Classroom { get; private set; }
         public StudentGroup? StudentGroup { get; private set; }
         public Teacher? Teacher { get; private set; }

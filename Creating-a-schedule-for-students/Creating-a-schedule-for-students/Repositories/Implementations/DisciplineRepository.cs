@@ -1,4 +1,4 @@
-﻿using Creating_a_schedule_for_students.Data;
+using Creating_a_schedule_for_students.Data;
 using Creating_a_schedule_for_students.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -19,17 +19,7 @@ namespace Creating_a_schedule_for_students.Repositories.Implementations
         public IEnumerable<Discipline> ReadDisciplines()
         {
             _logger.LogInformation("Получение списка дисциплин");
-            var disciplines = _context.Disciplines
-                .AsNoTracking()
-                .ToList();
-            var lessons = _context.Lessons
-                .AsNoTracking()
-                .ToList();
-            foreach (var item in disciplines)
-            {
-                foreach (var lesson in lessons.Where(x => x.DisciplineId == item.Id))
-                    item.Lessons.Add(lesson);
-            }
+            var disciplines = _context.Disciplines.AsNoTracking().ToList();
             _logger.LogInformation("Получено дисциплин: {Count}", disciplines.Count);
             return disciplines;
         }

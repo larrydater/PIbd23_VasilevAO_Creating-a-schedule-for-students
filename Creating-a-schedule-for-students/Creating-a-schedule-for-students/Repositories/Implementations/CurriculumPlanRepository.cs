@@ -22,9 +22,7 @@ namespace Creating_a_schedule_for_students.Repositories.Implementations
                 studentGroupId, semester);
 
             var query = _context.CurriculumPlans
-                .Include(x => x.StudentGroup)
                 .Include(x => x.CurriculumPlanDisciplines)
-                    .ThenInclude(x => x.Discipline)
                 .AsNoTracking();
 
             if (studentGroupId.HasValue)

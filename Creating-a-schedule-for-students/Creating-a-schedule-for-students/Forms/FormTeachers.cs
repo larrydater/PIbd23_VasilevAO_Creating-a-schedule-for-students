@@ -1,4 +1,4 @@
-﻿using Creating_a_schedule_for_students.Repositories;
+using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
 namespace Creating_a_schedule_for_students.Forms;
@@ -90,22 +90,8 @@ public partial class FormTeachers : Form
         }
     }
 
-    private void LoadList()
-    {
-        dataGridViewData.AutoGenerateColumns = true;
-        dataGridViewData.DataSource = _teacherRepository.ReadTeachers()
-            .Select(x => new
-            {
-                x.Id,
-                x.Name,
-                x.TeacherPost,
-                LessonsCount = x.Lessons?.Count ?? 0
-            })
-            .ToList();
-
-        if (dataGridViewData.Columns["LessonsCount"] != null)
-            dataGridViewData.Columns["LessonsCount"].HeaderText = "Количество занятий";
-    }
+    private void LoadList() => dataGridViewData.DataSource =
+        _teacherRepository.ReadTeachers();
 
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {
