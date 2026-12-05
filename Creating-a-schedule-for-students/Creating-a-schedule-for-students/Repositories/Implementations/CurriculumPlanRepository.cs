@@ -1,4 +1,4 @@
-using Creating_a_schedule_for_students.Data;
+﻿using Creating_a_schedule_for_students.Data;
 using Creating_a_schedule_for_students.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -23,6 +23,7 @@ namespace Creating_a_schedule_for_students.Repositories.Implementations
 
             var query = _context.CurriculumPlans
                 .Include(x => x.CurriculumPlanDisciplines)
+                    .ThenInclude(x => x.Discipline)
                 .AsNoTracking();
 
             if (studentGroupId.HasValue)

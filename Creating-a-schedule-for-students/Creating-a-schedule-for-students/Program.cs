@@ -30,11 +30,8 @@ namespace Creating_a_schedule_for_students
 
             try
             {
-                using var loggerFactory = LoggerFactory.Create(builder =>
-                    builder.AddSerilog(Log.Logger));
-
+                using var loggerFactory = LoggerFactory.Create(builder =>builder.AddSerilog(Log.Logger));
                 using var container = CreateContainer(loggerFactory);
-
                 ApplicationConfiguration.Initialize();
                 Application.Run(container.Resolve<FormSchedule>());
             }

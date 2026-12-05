@@ -1,4 +1,4 @@
-using DocumentFormat.OpenXml;
+﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using System.Globalization;
@@ -37,7 +37,7 @@ public sealed class ExcelBuilder
         workbookPart.Workbook = new Workbook();
         var worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
         var sheetData = new SheetData();
-        worksheetPart.Worksheet = new Worksheet(new Columns(new Column{Min = 1,Max = 5,Width = 24,CustomWidth = true}),sheetData);
+        worksheetPart.Worksheet = new Worksheet(new Columns(new Column { Min = 1, Max = 6, Width = 22, CustomWidth = true }),sheetData);
         workbookPart.Workbook.Append(new Sheets(new Sheet { Id = workbookPart.GetIdOfPart(worksheetPart), SheetId = 1, Name = "Отчет" }));
         var stylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
         stylesPart.Stylesheet = CreateStyles();
