@@ -1,3 +1,4 @@
+using Serilog;
 using Creating_a_schedule_for_students.Entities;
 using Creating_a_schedule_for_students.Entities.Enums;
 using Creating_a_schedule_for_students.Repositories;
@@ -36,7 +37,8 @@ public partial class FormTeacher : Form
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка при получении данных",
+                Log.Error(ex, "Ошибка при получении данных: преподавателя");
+            MessageBox.Show("Не удалось загрузить преподавателя. Проверьте подключение к базе данных и повторите попытку.", "Ошибка при получении данных",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -78,7 +80,8 @@ public partial class FormTeacher : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Ошибка при сохранении",
+            Log.Error(ex, "Ошибка при сохранении: преподавателя");
+            MessageBox.Show("Не удалось сохранить преподавателя. Проверьте введённые данные и подключение к базе данных.", "Ошибка при сохранении",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
