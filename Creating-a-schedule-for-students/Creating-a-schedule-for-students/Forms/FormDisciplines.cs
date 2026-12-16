@@ -1,4 +1,3 @@
-using Serilog;
 using Creating_a_schedule_for_students.Repositories;
 using Unity;
 
@@ -95,21 +94,8 @@ public partial class FormDisciplines : Form
         }
     }
 
-    private void LoadList()
-    {
-        dataGridViewData.AutoGenerateColumns = true;
-        dataGridViewData.DataSource = _disciplineRepository.ReadDisciplines()
-            .Select(x => new
-            {
-                x.Id,
-                x.Name,
-                LessonsCount = x.Lessons?.Count ?? 0
-            })
-            .ToList();
-
-        if (dataGridViewData.Columns["LessonsCount"] != null)
-            dataGridViewData.Columns["LessonsCount"].HeaderText = "Количество занятий";
-    }
+    private void LoadList() => dataGridViewData.DataSource =
+        _disciplineRepository.ReadDisciplines();
 
     private bool TryGetIdentifierFromSelectedRow(out int id)
     {

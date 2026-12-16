@@ -25,14 +25,6 @@ namespace Creating_a_schedule_for_students.Repositories.Implementations
             var classrooms = _context.Classrooms
                 .AsNoTracking()
                 .ToList();
-            var lessons = _context.Lessons
-                .AsNoTracking()
-                .ToList();
-            foreach (var item in classrooms)
-            {
-                foreach (var lesson in lessons.Where(x => x.ClassroomId == item.Id))
-                    item.Lessons.Add(lesson);
-            }
             _logger.LogInformation("Получено аудиторий: {Count}", classrooms.Count);
             return classrooms;
         }

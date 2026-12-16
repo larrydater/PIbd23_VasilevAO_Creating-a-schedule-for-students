@@ -16,6 +16,8 @@ namespace Creating_a_schedule_for_students.Entities
         [Required]
         public int Semester { get; private set; }
 
+        public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+
         public StudentGroup? StudentGroup { get; private set; }
 
         public ICollection<CurriculumPlanDiscipline> CurriculumPlanDisciplines { get; private set; }
